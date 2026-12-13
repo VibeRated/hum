@@ -1,0 +1,45 @@
+{
+  "name": "hum-desktop",
+  "productName": "hum",
+  "version": "1.0.0",
+  "description": "hum for Mac: an ad-free music player",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "zsh ./make-icon.sh",
+    "dist": "zsh ../scripts/fetch-desktop-bins.sh && zsh ./make-icon.sh && electron-builder --mac --universal"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.viberated.hum",
+    "productName": "hum",
+    "copyright": "hum",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.cjs", "package.json"],
+    "extraResources": [
+      { "from": "../server.js", "to": "app/server.js" },
+      { "from": "../ytmusic.js", "to": "app/ytmusic.js" },
+      { "from": "../public", "to": "app/public" },
+      { "from": "server-package.json", "to": "app/package.json" },
+      { "from": "vendor/mac", "to": "bin", "filter": ["yt-dlp_macos.zip", "ffmpeg"] }
+    ],
+    "mac": {
+      "category": "public.app-category.music",
+      "icon": "build/icon.icns",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "identity": "-",
+      "darkModeSupport": true,
+      "hardenedRuntime": false,
+      "x64ArchFiles": "Contents/Resources/bin/*",
+      "extendInfo": { "NSLocalNetworkUsageDescription": "hum lets your iPhone stream music from this Mac over Wi-Fi." }
+    },
+    "dmg": {
+      "artifactName": "hum-${version}-mac.${ext}",
+      "title": "hum"
+    }
+  }
+}

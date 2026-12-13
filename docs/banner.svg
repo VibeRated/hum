@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400">
+  <!-- hum banner: dark room, warm purple glow, wave logo + hand-drawn stroked wordmark (no font needed) -->
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="10%" r="80%">
+      <stop offset="0" stop-color="#3b2466"/>
+      <stop offset=".55" stop-color="#16111f"/>
+      <stop offset="1" stop-color="#0b0910"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="12%" cy="100%" r="55%">
+      <stop offset="0" stop-color="#3a2416" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0b0910" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="icon" cx="78%" cy="18%" r="75%">
+      <stop offset="0" stop-color="#3b2466"/><stop offset="1" stop-color="#0d0b13"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#a46cff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#a46cff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#a46cff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+    <clipPath id="frame"><rect width="1280" height="400" rx="28"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="400" fill="url(#glow)"/>
+    <rect width="1280" height="400" fill="url(#warm)"/>
+
+    <!-- faint sound waves drifting across -->
+    <g fill="none" stroke="#f3f1f8" stroke-linecap="round">
+      <path d="M-20 300 C 120 300, 160 250, 260 250 S 420 340, 560 330 S 820 270, 960 290 S 1180 330, 1300 310" stroke-opacity=".05" stroke-width="2"/>
+      <path d="M-20 330 C 140 330, 200 290, 300 300 S 480 360, 640 350 S 880 300, 1020 320 S 1200 350, 1300 340" stroke-opacity=".04" stroke-width="2"/>
+      <path d="M-20 90 C 160 90, 220 60, 360 70 S 600 120, 760 100 S 1020 50, 1300 80" stroke-opacity=".035" stroke-width="2"/>
+    </g>
+    <rect x="0" y="364" width="1280" height="1.5" fill="url(#fade)"/>
+
+    <!-- app icon (from mac/icon.svg) -->
+    <g transform="translate(238.4 38.4) scale(.3155)" filter="url(#shadow)">
+      <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#icon)" stroke="#a46cff" stroke-opacity=".18" stroke-width="4"/>
+      <circle cx="512" cy="512" r="241" fill="none" stroke="#f3f1f8" stroke-opacity=".12" stroke-width="3.2"/>
+      <circle cx="512" cy="512" r="180" fill="none" stroke="#f3f1f8" stroke-opacity=".08" stroke-width="3.2"/>
+      <path d="M319 531 C 383 531, 399 415, 448 415 S 496 608, 544 608 S 592 457, 640 457 S 682 521, 705 521" fill="none" stroke="#f3f1f8" stroke-width="32" stroke-linecap="round"/>
+      <circle cx="705" cy="521" r="35" fill="#a46cff"/>
+    </g>
+
+    <!-- wordmark "hum." drawn as strokes -->
+    <g fill="none" stroke="#f3f1f8" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" transform="translate(30 -10)">
+      <path d="M560 100 V250 M560 205 Q560 160 597 160 Q634 160 634 205 V250"/>
+      <path d="M680 160 V205 Q680 250 717 250 Q754 250 754 205 V160 M754 160 V250"/>
+      <path d="M800 250 V160 M800 205 Q800 160 834 160 Q868 160 868 205 V250 M868 205 Q868 160 902 160 Q936 160 936 205 V250"/>
+    </g>
+    <circle cx="1002" cy="240" r="15" fill="#a46cff"/>
+
+    <!-- tagline -->
+    <text x="590" y="304" fill="#b7aecb" font-family="'JetBrains Mono','IBM Plex Mono','SF Mono',Menlo,Consolas,monospace" font-size="19" letter-spacing="3.5">AD-FREE MUSIC · MAC · IPHONE</text>
+
+    <rect width="1280" height="400" filter="url(#grain)"/>
+  </g>
+</svg>

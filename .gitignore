@@ -1,0 +1,31 @@
+# local environment & secrets
+.venv/
+.env
+node_modules/
+.cache/
+
+# build output
+build/
+ios/build/
+/vendor/
+*.ipa
+xcuserdata/
+*.xcuserstate
+
+# desktop app (Electron)
+desktop/dist/
+desktop/vendor/*
+!desktop/vendor/README.txt
+desktop/node_modules/
+
+# private notes & tooling
+graphify-out/
+vault/
+.claude/
+CLAUDE.md
+
+# macOS
+.DS_Store
+
+# personal tooling
+scripts/sync-vault.sh

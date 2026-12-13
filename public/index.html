@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#12100d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="hum" />
+  <title>hum</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- desktop (hum for Mac): sidebar with your library -->
+  <aside id="side" class="side" hidden></aside>
+
+  <main id="view" class="view"></main>
+
+  <!-- mini player -->
+  <button id="mini" class="mini" hidden aria-label="Open player">
+    <div class="art mini-art" id="miniArt"></div>
+    <div class="mini-text">
+      <div class="mini-title" id="miniTitle"></div>
+      <div class="mini-artist" id="miniArtist"></div>
+    </div>
+    <span class="icon-btn" id="miniPlay" role="button" aria-label="Play/pause"></span>
+    <span class="icon-btn" id="miniNext" role="button" aria-label="Next"></span>
+    <div class="mini-progress"><i id="miniBar"></i></div>
+  </button>
+
+  <!-- shown whenever the Mac server can't be reached -->
+  <div id="macBar" class="mac-bar" role="alert" hidden>
+    <div class="mac-bar-text"><b>Your Mac is offline</b><span id="macBarSub">Start the hum server to search &amp; stream</span></div>
+    <button class="mac-go" data-start-mac></button>
+    <button class="mac-x" id="macX" aria-label="Hide"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <nav class="tabs">
+    <a href="#/search" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Search</a>
+    <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4.5l4 15"/></svg>Library</a>
+  </nav>
+
+  <!-- full player -->
+  <section id="player" class="player" aria-hidden="true">
+    <div class="player-bg" id="playerBg"></div>
+    <div class="player-inner">
+      <header class="player-top">
+        <button class="icon-btn" id="closePlayer" aria-label="Close player">
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <span class="eyebrow" id="playerFrom">Now Playing</span>
+        <button class="icon-btn" id="openQueue" aria-label="Queue">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15v6l4-3z"/></svg>
+        </button>
+      </header>
+      <div class="art player-art" id="playerArt"></div>
+      <div class="player-meta">
+        <div class="player-titles">
+          <h2 id="playerTitle"></h2>
+          <p id="playerArtist"></p>
+        </div>
+        <button class="icon-btn heart" id="playerLike" aria-label="Like"></button>
+      </div>
+      <div class="scrub">
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+        <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="icon-btn toggle" id="shuffleBtn" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.6 4.7-3.6M13.3 9.6C14.5 8 16 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
+        </button>
+        <button class="icon-btn big" id="prevBtn" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path class="fill" d="M18 5v14L8 12zM6 5h2v14H6z"/></svg>
+        </button>
+        <button class="play" id="playBtn" aria-label="Play/pause"></button>
+        <button class="icon-btn big" id="nextBtn" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path class="fill" d="M6 5v14l10-7zM16 5h2v14h-2z"/></svg>
+        </button>
+        <button class="icon-btn toggle" id="repeatBtn" aria-label="Repeat">
+          <svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h12M16 3l3 3-3 3M20 13v2a3 3 0 01-3 3H5M8 21l-3-3 3-3"/></svg>
+          <b class="one">1</b>
+        </button>
+      </div>
+      <div class="player-extra">
+        <div class="vol" id="volWrap">
+          <button class="icon-btn" id="muteBtn" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="vol-wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+          <input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume" />
+        </div>
+        <button class="pill ghost" id="lyricsBtn"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 10h14M4 14h8M15 13.5v5.2a2.2 2.2 0 1 1-1.4-2"/><path d="M15 13.5l4-1.2"/></svg> Lyrics</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- sheet (action menus, queue, drive picker) -->
+  <div id="scrim" class="scrim" hidden></div>
+  <section id="sheet" class="sheet" aria-hidden="true"><div class="sheet-grip"></div><div id="sheetBody"></div></section>
+
+  <div id="toast" class="toast" role="status"></div>
+  <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple hidden />
+  <audio id="audio" preload="auto" playsinline></audio>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

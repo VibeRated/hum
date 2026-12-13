@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- hum's wave logo as a macOS icon: rounded square with margin, purple accent dot -->
+  <defs>
+    <radialGradient id="g" cx="78%" cy="18%" r="75%">
+      <stop offset="0" stop-color="#3b2466"/><stop offset="1" stop-color="#0d0b13"/>
+    </radialGradient>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#g)" filter="url(#s)"/>
+  <circle cx="512" cy="512" r="241" fill="none" stroke="#f3f1f8" stroke-opacity=".12" stroke-width="3.2"/>
+  <circle cx="512" cy="512" r="180" fill="none" stroke="#f3f1f8" stroke-opacity=".08" stroke-width="3.2"/>
+  <path d="M319 531 C 383 531, 399 415, 448 415 S 496 608, 544 608 S 592 457, 640 457 S 682 521, 705 521" fill="none" stroke="#f3f1f8" stroke-width="32" stroke-linecap="round"/>
+  <circle cx="705" cy="521" r="35" fill="#a46cff"/>
+</svg>
