@@ -32,7 +32,7 @@ enum HumLog {
 
 /// Where the Mac server lives. Changeable from Library → server in the app.
 enum Settings {
-    static let defaultServer = "http://Daniels-MacBook-Neo.local:5173"
+    static let defaultServer = "http://your-mac.local:5173"
     static var server: String {
         get { UserDefaults.standard.string(forKey: "server") ?? defaultServer }
         set { UserDefaults.standard.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "/")), forKey: "server") }
